@@ -16,6 +16,15 @@ Aucune dépendance ni étape de build.
 
   Puis ouvrir <http://localhost:4173>.
 
+## Déploiement sur GitHub Pages
+
+Le workflow `.github/workflows/deploy.yml` vérifie les fichiers (syntaxe JavaScript, manifeste, liste de pré-cache du service worker) puis publie le site sur GitHub Pages à chaque push sur `main`, ou manuellement depuis l'onglet **Actions**.
+
+1. Dans le dépôt : **Settings → Pages → Build and deployment → Source : GitHub Actions**.
+2. Pousser sur `main` : le site est publié sur `https://<compte>.github.io/<dépôt>/`.
+
+Tous les chemins sont relatifs : l'application fonctionne dans un sous-dossier de GitHub Pages, avec le service worker, le mode hors ligne et l'installation PWA (HTTPS fourni par Pages).
+
 ## Fonctionnalités
 
 - **La pioche** : un ticket met en avant une activité. Le bouton « Choisir pour moi » tire une idée au hasard parmi les activités qui correspondent aux filtres. Quand ce bouton n'est pas visible (avant d'avoir fait défiler la page ou plus bas dans la liste), un bouton flottant « Choisir pour moi » reste à portée de main : il lance le tirage et ramène automatiquement le ticket à l'écran.

@@ -5,8 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Le Petit Créneau — Qu'est-ce qu'on fait ?</title>
   <meta name="description" content="Le Petit Créneau : un carnet d'idées local pour choisir quoi faire, maintenant ou à prévoir, selon la saison, la durée et l'envie.">
-  <meta name="theme-color" content="#153329">
+  <meta name="theme-color" content="#241C45">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Le Petit Créneau">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -93,6 +99,9 @@
     </symbol>
     <symbol id="icon-chevron" viewBox="0 0 24 24">
       <path d="m6 9 6 6 6-6"/>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>
     </symbol>
   </svg>
 
@@ -284,7 +293,13 @@
       <svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg>
       Vos idées restent dans ce navigateur.
     </p>
-    <button class="text-btn" id="reset-btn" type="button" aria-haspopup="dialog">Revenir au carnet de départ</button>
+    <div class="site-footer__actions">
+      <button class="text-btn" id="install-btn" type="button" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+        Installer l'application
+      </button>
+      <button class="text-btn" id="reset-btn" type="button" aria-haspopup="dialog">Revenir au carnet de départ</button>
+    </div>
   </footer>
 
   <noscript>
@@ -349,23 +364,23 @@
             <div class="season-options" id="season-options">
               <label class="season-option">
                 <input type="checkbox" name="season" value="printemps">
-                <span style="--dot:#8FBF73">Printemps</span>
+                <span style="--dot:#8FD9B6">Printemps</span>
               </label>
               <label class="season-option">
                 <input type="checkbox" name="season" value="ete">
-                <span style="--dot:#F2B84B">Été</span>
+                <span style="--dot:#FFD166">Été</span>
               </label>
               <label class="season-option">
                 <input type="checkbox" name="season" value="automne">
-                <span style="--dot:#E07A4F">Automne</span>
+                <span style="--dot:#FF9A76">Automne</span>
               </label>
               <label class="season-option">
                 <input type="checkbox" name="season" value="hiver">
-                <span style="--dot:#7FB1E8">Hiver</span>
+                <span style="--dot:#9DB9F5">Hiver</span>
               </label>
               <label class="season-option">
                 <input type="checkbox" name="season" value="all">
-                <span style="--dot:linear-gradient(135deg,#8FBF73,#F2B84B,#E07A4F,#7FB1E8)">Toute l'année</span>
+                <span style="--dot:linear-gradient(135deg,#8FD9B6,#FFD166,#FF9A76,#9DB9F5)">Toute l'année</span>
               </label>
             </div>
             <p class="field__error" id="seasons-error"></p>

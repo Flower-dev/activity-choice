@@ -7,14 +7,17 @@
 
   const STORAGE_KEY = "le-petit-creneau.activities.v1";
   const VIEW_KEY = "le-petit-creneau.view.v1";
+  const SEED_VERSION_KEY = "le-petit-creneau.seed-version.v1";
+  const CURRENT_SEED_VERSION = 2;
+  const SEED_V2_IDS = ["seed-ceramique"];
 
   const TYPES = {
-    bouger: { label: "Bouger", color: "#FF7A5C", icon: "bolt" },
-    "se-poser": { label: "Se poser", color: "#A8D0FF", icon: "moon" },
-    creer: { label: "Créer", color: "#F5D35B", icon: "spark" },
-    sortir: { label: "Sortir", color: "#C9B8FF", icon: "pin" },
-    partager: { label: "Partager", color: "#FFB2C7", icon: "users" },
-    cuisiner: { label: "Cuisiner", color: "#B7E28C", icon: "pot" },
+    bouger: { label: "Bouger", color: "#FF9A8B", icon: "bolt" },
+    "se-poser": { label: "Se poser", color: "#A9C4FF", icon: "moon" },
+    creer: { label: "Créer", color: "#FFD97D", icon: "spark" },
+    sortir: { label: "Sortir", color: "#C9B6FF", icon: "pin" },
+    partager: { label: "Partager", color: "#FFB3D1", icon: "users" },
+    cuisiner: { label: "Cuisiner", color: "#9EE6C8", icon: "pot" },
   };
   const TYPE_KEYS = Object.keys(TYPES);
 
@@ -221,6 +224,17 @@
       companions: ["couple", "amis"],
     },
     {
+      id: "seed-ceramique",
+      title: "Réserver un atelier de peinture sur céramique",
+      description:
+        "Choisissez une pièce, peignez-la à votre goût et récupérez-la après cuisson.",
+      type: "creer",
+      duration: 120,
+      seasons: ["all"],
+      moment: "plan",
+      companions: ["couple", "amis"],
+    },
+    {
       id: "seed-patinoire",
       title: "Aller à la patinoire",
       description:
@@ -332,6 +346,7 @@
   let toastTimer = null;
   let quickPickFrame = null;
   let mobileFiltersOpen = false;
+  let deferredInstallPrompt = null;
 
   /* =========================================================
      Raccourcis DOM
@@ -380,6 +395,7 @@
     emptyListShowAll: byId("empty-list-show-all"),
     emptyListAdd: byId("empty-list-add"),
 
+    installBtn: byId("install-btn"),
     resetBtn: byId("reset-btn"),
 
     activityDialog: byId("activity-dialog"),
@@ -593,6 +609,57 @@
     }
   }
 
+  function readSeedVersion() {
+    try {
+      return Number(window.localStorage.getItem(SEED_VERSION_KEY)) || 1;
+    } catch (error) {
+      return CURRENT_SEED_VERSION;
+    }
+  }
+
+  function persistSeedVersion() {
+    try {
+      window.localStorage.setItem(SEED_VERSION_KEY, String(CURRENT_SEED_VERSION));
+    } catch (error) {
+      console.warn("Enregistrement de la version du carnet impossible.", error);
+    }
+  }
+
+  // Ajoute une seule fois les idées arrivées après la première version du carnet,
+  // sans ressusciter celles que l'utilisateur a supprimées ni écraser ses créations.
+  function applySeedUpdates(activities) {
+    if (readSeedVersion() >= CURRENT_SEED_VERSION) return activities;
+
+    if (activities.length > 0) {
+      const base = Date.now();
+      let changed = false;
+
+      SEED_V2_IDS.forEach((id, index) => {
+        if (activities.some((activity) => activity.id === id)) return;
+        const seed = SEED_ACTIVITIES.find((activity) => activity.id === id);
+        if (!seed) return;
+        activities.push({
+          ...seed,
+          seasons: [...seed.seasons],
+          companions: [...seed.companions],
+          createdAt: base - index * 60000,
+        });
+        changed = true;
+      });
+
+      if (changed) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(activities));
+        } catch (error) {
+          console.warn("Mise à jour du carnet local impossible.", error);
+        }
+      }
+    }
+
+    persistSeedVersion();
+    return activities;
+  }
+
   function loadActivities() {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -603,9 +670,10 @@
         } catch (error) {
           console.warn("Enregistrement initial impossible.", error);
         }
+        persistSeedVersion();
         return seeded;
       }
-      return loadActivitiesFromRaw(raw);
+      return applySeedUpdates(loadActivitiesFromRaw(raw));
     } catch (error) {
       console.warn("Accès au stockage local impossible.", error);
       return seedActivities();
@@ -1761,6 +1829,7 @@
     state.selectedId = null;
     state.editingId = null;
     persist();
+    persistSeedVersion();
     persistView();
 
     els.resetDialog.close();
@@ -1908,6 +1977,60 @@
   }
 
   /* =========================================================
+     PWA : installation & mode hors ligne
+     ========================================================= */
+
+  function registerServiceWorker() {
+    if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+
+    const register = () => {
+      navigator.serviceWorker.register("./sw.js").catch((error) => {
+        console.warn("Service worker non enregistré.", error);
+      });
+    };
+
+    if (document.readyState === "complete") register();
+    else window.addEventListener("load", register, { once: true });
+  }
+
+  function isStandalone() {
+    return (
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function setupInstallPrompt() {
+    if (isStandalone()) {
+      els.installBtn.hidden = true;
+      return;
+    }
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      els.installBtn.hidden = false;
+    });
+
+    els.installBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } finally {
+        deferredInstallPrompt = null;
+        els.installBtn.hidden = true;
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      els.installBtn.hidden = true;
+      showToast("L'application est installée.");
+    });
+  }
+
+  /* =========================================================
      Démarrage
      ========================================================= */
 
@@ -1928,6 +2051,8 @@
     }
 
     bindEvents();
+    setupInstallPrompt();
+    registerServiceWorker();
     syncFiltersPanel();
     ensureSelection();
     renderAll({ animateList: true });

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Petit Créneau — Qu'est-ce qu'on fait ?</title>
+  <meta name="description" content="Le Petit Créneau : un carnet d'idées local pour choisir quoi faire, maintenant ou à prévoir, selon la saison, la durée et l'envie.">
+  <meta name="theme-color" content="#153329">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#carnet">Aller aux activités</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-star" viewBox="0 0 48 48">
+      <polygon points="24,0 27.25,16.15 40.97,7.03 31.85,20.75 48,24 31.85,27.25 40.97,40.97 27.25,31.85 24,48 20.75,31.85 7.03,40.97 16.15,27.25 0,24 16.15,20.75 7.03,7.03 20.75,16.15" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="icon-shuffle" viewBox="0 0 24 24">
+      <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.8-1.1 2-1.7 3.3-1.7H22"/>
+      <path d="m18 2 4 4-4 4"/>
+      <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/>
+      <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/>
+      <path d="m18 14 4 4-4 4"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="3"/>
+      <path d="M16 3v4M8 3v4M3 10h18"/>
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24">
+      <path d="M12 20h9"/>
+      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"/>
+    </symbol>
+    <symbol id="icon-rotate" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+      <path d="M3 3v5h5"/>
+    </symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24">
+      <path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5Z"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="M12 2c.7 5.8 4.2 9.3 10 10-5.8.7-9.3 4.2-10 10-.7-5.8-4.2-9.3-10-10 5.8-.7 9.3-4.2 10-10Z"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 1 1 16 0Z"/>
+      <circle cx="12" cy="10" r="2.5"/>
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/>
+    </symbol>
+    <symbol id="icon-pot" viewBox="0 0 24 24">
+      <path d="M5 10h14v5a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5v-5Z"/>
+      <path d="M3 10h18M9 6c0-1.5 1-1.5 1-3M14 6c0-1.5 1-1.5 1-3"/>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="11" rx="2.5"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#" aria-label="Le Petit Créneau — haut de page">
+        <span class="brand__mark" aria-hidden="true">
+          <svg class="icon icon--star" viewBox="0 0 48 48"><use href="#icon-star"></use></svg>
+        </span>
+        <span class="brand__name">Le Petit <strong>Créneau</strong></span>
+      </a>
+
+      <div class="site-header__right">
+        <p class="today" id="today-label"></p>
+        <span class="local-pill" title="Vos activités restent dans ce navigateur.">
+          <svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg>
+          Carnet local
+        </span>
+        <button class="btn btn--ink btn--add" id="open-add-top" type="button" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+          <span class="btn__long">Ajouter une idée</span>
+          <span class="btn__short">Ajouter</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">
+          <svg class="icon icon--star" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-star"></use></svg>
+          Votre carnet à idées
+        </p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line">Qu'est-ce qu'on</span>
+          <span class="hero__line hero__line--accent">fait<span class="hero__star" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#icon-star"></use></svg></span><span class="hero__qmark">?</span></span>
+        </h1>
+      </div>
+      <div class="hero__aside">
+        <p class="hero__lead">Une envie, dix minutes ou toute une soirée ? Filtrez par moment, saison, durée, type… et avec qui vous le faites.</p>
+        <p class="hero__note"><span class="hero__note-line" aria-hidden="true"></span>Un clic, et on y est.</p>
+      </div>
+    </section>
+
+    <section class="workspace container" aria-label="Choisir une activité">
+      <div class="picker-col">
+        <article class="pick-card" id="pick-card" aria-labelledby="pick-title">
+          <div class="pick-card__backdrop" aria-hidden="true">
+            <span class="pick-card__star">
+              <svg viewBox="0 0 48 48"><use href="#icon-star"></use></svg>
+            </span>
+          </div>
+
+          <div class="pick-card__top">
+            <span class="pick-card__eyebrow"><span class="live-dot" aria-hidden="true"></span>La pioche</span>
+            <span class="pick-card__serial" id="pick-serial">N° 01</span>
+          </div>
+
+          <div class="pick-card__body" id="pick-body">
+            <p class="pick-card__kicker" id="pick-kicker">À faire maintenant</p>
+            <h2 class="pick-card__title" id="pick-title">Préparer un chocolat chaud</h2>
+            <p class="pick-card__desc" id="pick-desc"></p>
+            <div class="pick-card__meta" id="pick-meta"></div>
+          </div>
+
+          <div class="pick-card__empty" id="pick-empty" hidden>
+            <p class="pick-card__kicker" id="pick-empty-kicker">La pioche est vide</p>
+            <h2 class="pick-card__title" id="pick-empty-title">Rien dans ce créneau.</h2>
+            <p class="pick-card__desc" id="pick-empty-desc">Aucune activité ne correspond à ces filtres. Élargissez la sélection ou ajoutez une idée.</p>
+            <div class="pick-card__empty-actions">
+              <button class="btn btn--sun" id="empty-show-all" type="button">Tout afficher</button>
+              <button class="btn btn--ghost-light" id="empty-add" type="button" aria-haspopup="dialog">
+                <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                Ajouter une idée
+              </button>
+            </div>
+          </div>
+
+          <div class="pick-card__bottom" id="pick-bottom">
+            <div class="pick-card__footer">
+              <button class="btn btn--sun btn--pick" id="pick-btn" type="button">
+                <span class="btn__spin"><svg class="icon" aria-hidden="true"><use href="#icon-shuffle"></use></svg></span>
+                <span id="pick-btn-label">Choisir pour moi</span>
+              </button>
+              <p class="pick-card__hint" id="pick-hint"></p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="carnet-col" id="carnet" tabindex="-1">
+        <div class="filters" role="group" aria-label="Filtrer et trier les activités">
+          <div class="filters__row filters__row--top">
+            <div class="control-group">
+              <span class="control-label" id="moment-label">Quand ?</span>
+              <div class="segmented" role="group" aria-labelledby="moment-label">
+                <button type="button" class="segmented__btn" data-moment="all" aria-pressed="false">Tout</button>
+                <button type="button" class="segmented__btn" data-moment="now" aria-pressed="true">Maintenant</button>
+                <button type="button" class="segmented__btn" data-moment="plan" aria-pressed="false">À prévoir</button>
+              </div>
+            </div>
+            <div class="control-group control-group--sort">
+              <label class="control-label" for="sort-select">Trier par</label>
+              <select class="select select--sort" id="sort-select"></select>
+            </div>
+          </div>
+
+          <div class="filters__row filters__row--chips">
+            <span class="control-label" id="season-label">Saison</span>
+            <div class="chips" id="season-chips" role="group" aria-labelledby="season-label">
+              <button type="button" class="chip" data-season="all" aria-pressed="false">Toutes</button>
+              <button type="button" class="chip" data-season="printemps" aria-pressed="false">Printemps</button>
+              <button type="button" class="chip" data-season="ete" aria-pressed="false">Été</button>
+              <button type="button" class="chip" data-season="automne" aria-pressed="false">Automne</button>
+              <button type="button" class="chip" data-season="hiver" aria-pressed="false">Hiver</button>
+            </div>
+          </div>
+
+          <div class="filters__row filters__row--chips">
+            <span class="control-label" id="companion-label">Avec qui ?</span>
+            <div class="chips" id="companion-chips" role="group" aria-labelledby="companion-label">
+              <button type="button" class="chip" data-companion="all" aria-pressed="false">Tous</button>
+              <button type="button" class="chip chip--icon" data-companion="solo" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg>En solo
+              </button>
+              <button type="button" class="chip chip--icon" data-companion="couple" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>En couple
+              </button>
+              <button type="button" class="chip chip--icon" data-companion="amis" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg>Entre amis
+              </button>
+            </div>
+          </div>
+
+          <div class="filters__row filters__row--bottom">
+            <div class="control-group">
+              <label class="control-label" for="type-filter">Type</label>
+              <select class="select" id="type-filter"></select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="duration-filter">Durée</label>
+              <select class="select" id="duration-filter"></select>
+            </div>
+            <button type="button" class="text-btn filters__all" id="show-all-btn" hidden>Tout afficher</button>
+          </div>
+        </div>
+
+        <div class="carnet-head">
+          <div>
+            <h2 class="carnet-title">Le carnet</h2>
+            <p class="carnet-context" id="carnet-context"></p>
+          </div>
+          <p class="carnet-count" id="result-count" aria-live="polite"></p>
+        </div>
+
+        <ul class="activity-list" id="activity-list" aria-label="Activités du carnet"></ul>
+
+        <div class="list-empty" id="list-empty" hidden>
+          <span class="list-empty__star" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><use href="#icon-star"></use></svg>
+          </span>
+          <h3 id="list-empty-title">Rien dans ce créneau.</h3>
+          <p id="list-empty-text">Élargissez les filtres ou ajoutez une nouvelle idée au carnet.</p>
+          <div class="list-empty__actions">
+            <button class="btn btn--ink btn--sm" id="empty-list-show-all" type="button">Tout afficher</button>
+            <button class="btn btn--ghost btn--sm" id="empty-list-add" type="button" aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              Ajouter une idée
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p class="site-footer__note">
+      <svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg>
+      Vos idées restent dans ce navigateur.
+    </p>
+    <button class="text-btn" id="reset-btn" type="button" aria-haspopup="dialog">Revenir au carnet de départ</button>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Ce carnet a besoin de JavaScript pour fonctionner.</p>
+  </noscript>
+
+  <!-- Formulaire d'ajout / modification -->
+  <dialog class="modal" id="activity-dialog" aria-labelledby="activity-dialog-title" aria-describedby="activity-dialog-desc">
+    <div class="modal__panel">
+      <header class="modal__header">
+        <div>
+          <p class="modal__eyebrow" id="activity-dialog-eyebrow">Nouvelle idée</p>
+          <h2 class="modal__title" id="activity-dialog-title">Qu'est-ce qu'on ajoute ?</h2>
+          <p class="modal__sub" id="activity-dialog-desc">Une envie précise, un projet flou : tout a sa place dans le carnet.</p>
+        </div>
+        <button class="icon-btn modal__close" type="button" data-close-dialog aria-label="Fermer la fenêtre">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </header>
+
+      <form class="activity-form" id="activity-form" novalidate>
+        <div class="form-grid">
+          <div class="field field--full">
+            <label for="activity-title-input">Titre <span class="req" aria-hidden="true">*</span></label>
+            <input id="activity-title-input" name="title" type="text" maxlength="60" placeholder="Ex. Préparer un chocolat chaud" autocomplete="off" aria-describedby="title-error">
+            <p class="field__error" id="title-error"></p>
+          </div>
+
+          <div class="field field--full">
+            <label for="activity-desc-input">Description <span class="opt">facultatif</span></label>
+            <textarea id="activity-desc-input" name="description" rows="2" maxlength="180" placeholder="Une phrase pour donner envie…" aria-describedby="desc-hint desc-count"></textarea>
+            <div class="field__foot">
+              <span class="field__hint" id="desc-hint">Un détail, une ambiance, une astuce.</span>
+              <span class="char-count" id="desc-count">0 / 180</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="activity-type-input">Type <span class="req" aria-hidden="true">*</span></label>
+            <select class="select" id="activity-type-input" name="type" aria-describedby="type-error"></select>
+            <p class="field__error" id="type-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="activity-duration-input">Durée <span class="req" aria-hidden="true">*</span></label>
+            <div class="duration-input">
+              <input id="activity-duration-input" name="duration" type="number" min="5" max="720" step="5" inputmode="numeric" placeholder="30" aria-describedby="duration-error">
+              <span class="duration-input__suffix" aria-hidden="true">min</span>
+            </div>
+            <div class="presets" id="duration-presets" role="group" aria-label="Durées rapides">
+              <button type="button" class="preset" data-duration="15" aria-pressed="false">15 min</button>
+              <button type="button" class="preset" data-duration="30" aria-pressed="false">30 min</button>
+              <button type="button" class="preset" data-duration="60" aria-pressed="false">1 h</button>
+              <button type="button" class="preset" data-duration="120" aria-pressed="false">2 h</button>
+              <button type="button" class="preset" data-duration="180" aria-pressed="false">3 h</button>
+            </div>
+            <p class="field__error" id="duration-error"></p>
+          </div>
+
+          <fieldset class="field field--full" aria-describedby="seasons-error">
+            <legend>Saison <span class="req" aria-hidden="true">*</span></legend>
+            <div class="season-options" id="season-options">
+              <label class="season-option">
+                <input type="checkbox" name="season" value="printemps">
+                <span style="--dot:#8FBF73">Printemps</span>
+              </label>
+              <label class="season-option">
+                <input type="checkbox" name="season" value="ete">
+                <span style="--dot:#F2B84B">Été</span>
+              </label>
+              <label class="season-option">
+                <input type="checkbox" name="season" value="automne">
+                <span style="--dot:#E07A4F">Automne</span>
+              </label>
+              <label class="season-option">
+                <input type="checkbox" name="season" value="hiver">
+                <span style="--dot:#7FB1E8">Hiver</span>
+              </label>
+              <label class="season-option">
+                <input type="checkbox" name="season" value="all">
+                <span style="--dot:linear-gradient(135deg,#8FBF73,#F2B84B,#E07A4F,#7FB1E8)">Toute l'année</span>
+              </label>
+            </div>
+            <p class="field__error" id="seasons-error"></p>
+          </fieldset>
+
+          <fieldset class="field field--full" aria-describedby="companions-error">
+            <legend>Avec qui ? <span class="req" aria-hidden="true">*</span></legend>
+            <div class="season-options companion-options" id="companion-options">
+              <label class="season-option companion-option">
+                <input type="checkbox" name="companion" value="solo">
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg>En solo</span>
+              </label>
+              <label class="season-option companion-option">
+                <input type="checkbox" name="companion" value="couple">
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>En couple</span>
+              </label>
+              <label class="season-option companion-option">
+                <input type="checkbox" name="companion" value="amis">
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg>Entre amis</span>
+              </label>
+              <label class="season-option companion-option">
+                <input type="checkbox" name="companion" value="all">
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>Peu importe</span>
+              </label>
+            </div>
+            <p class="field__error" id="companions-error"></p>
+          </fieldset>
+
+          <fieldset class="field field--full" aria-describedby="moment-error">
+            <legend>Quand ? <span class="req" aria-hidden="true">*</span></legend>
+            <div class="moment-options" id="moment-options">
+              <label class="moment-option">
+                <input type="radio" name="moment" value="now">
+                <span class="moment-option__box">
+                  <span class="moment-option__icon" aria-hidden="true"><svg class="icon"><use href="#icon-bolt"></use></svg></span>
+                  <span>
+                    <strong>À faire maintenant</strong>
+                    <small>Sur un coup de tête, sans rien préparer.</small>
+                  </span>
+                </span>
+              </label>
+              <label class="moment-option">
+                <input type="radio" name="moment" value="plan">
+                <span class="moment-option__box">
+                  <span class="moment-option__icon" aria-hidden="true"><svg class="icon"><use href="#icon-calendar"></use></svg></span>
+                  <span>
+                    <strong>À prévoir</strong>
+                    <small>À réserver, organiser ou planifier.</small>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <p class="field__error" id="moment-error"></p>
+          </fieldset>
+        </div>
+
+        <footer class="modal__footer">
+          <button type="button" class="btn btn--ghost" data-close-dialog>Annuler</button>
+          <button type="submit" class="btn btn--ink" id="activity-submit">Ajouter au carnet</button>
+        </footer>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Confirmation de réinitialisation -->
+  <dialog class="modal modal--small" id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-desc">
+    <div class="modal__panel modal__panel--small">
+      <header class="modal__header modal__header--small">
+        <div>
+          <p class="modal__eyebrow">Carnet de départ</p>
+          <h2 class="modal__title" id="reset-title">On repart à zéro ?</h2>
+        </div>
+        <button class="icon-btn modal__close" type="button" data-close-dialog aria-label="Fermer la fenêtre">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </header>
+      <p class="modal__text" id="reset-desc">Les idées ajoutées, modifiées ou supprimées seront remplacées par le carnet de départ. Cette action ne peut pas être annulée.</p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" data-close-dialog>Garder mes idées</button>
+        <button class="btn btn--tomato" id="confirm-reset" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-rotate"></use></svg>
+          Recharger le carnet
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -312,6 +312,7 @@
 
   const collator = new Intl.Collator("fr", { sensitivity: "base" });
   const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mobileQuery = window.matchMedia("(max-width: 640px)");
 
   /* =========================================================
      État
@@ -329,6 +330,8 @@
   let drawTimer = null;
   let drawToken = 0;
   let toastTimer = null;
+  let quickPickFrame = null;
+  let mobileFiltersOpen = false;
 
   /* =========================================================
      Raccourcis DOM
@@ -357,11 +360,17 @@
     pickBtn: byId("pick-btn"),
     pickBtnLabel: byId("pick-btn-label"),
     pickHint: byId("pick-hint"),
+    quickPick: byId("quick-pick-btn"),
+    quickPickLabel: byId("quick-pick-label"),
 
     sortSelect: byId("sort-select"),
     typeFilter: byId("type-filter"),
     durationFilter: byId("duration-filter"),
     showAllBtn: byId("show-all-btn"),
+    filtersPanel: byId("filters-panel"),
+    filtersToggle: byId("filters-toggle"),
+    filtersCount: byId("filters-count"),
+    mobileShowAll: byId("mobile-show-all-btn"),
     carnetContext: byId("carnet-context"),
     resultCount: byId("result-count"),
     activityList: byId("activity-list"),
@@ -703,6 +712,26 @@
     );
   }
 
+  function activeFilterCount() {
+    return ["moment", "season", "duration", "type", "companions"].filter(
+      (key) => state.filters[key] !== "all",
+    ).length;
+  }
+
+  function syncFiltersPanel() {
+    const isMobile = mobileQuery.matches;
+    if (!isMobile) mobileFiltersOpen = false;
+    els.filtersPanel.classList.toggle("is-collapsed", isMobile && !mobileFiltersOpen);
+    els.filtersToggle.setAttribute("aria-expanded", String(isMobile && mobileFiltersOpen));
+    updateQuickPick();
+  }
+
+  function closeMobileFilters() {
+    if (!mobileQuery.matches || !mobileFiltersOpen) return;
+    mobileFiltersOpen = false;
+    syncFiltersPanel();
+  }
+
   function matchesDuration(minutes, bucket) {
     if (bucket === "short") return minutes < 30;
     if (bucket === "medium") return minutes >= 30 && minutes <= 60;
@@ -828,7 +857,16 @@
     els.typeFilter.value = state.filters.type;
     els.durationFilter.value = state.filters.duration;
     els.sortSelect.value = state.sort;
-    els.showAllBtn.hidden = !hasActiveFilters() || state.activities.length === 0;
+    const allFiltersShown = !hasActiveFilters();
+    const showAllLabel = allFiltersShown ? "Revenir aux filtres de départ" : "Tout afficher";
+    const activeCount = activeFilterCount();
+
+    els.showAllBtn.hidden = state.activities.length === 0;
+    els.showAllBtn.textContent = showAllLabel;
+    els.mobileShowAll.hidden = state.activities.length === 0;
+    els.mobileShowAll.textContent = showAllLabel;
+    els.filtersCount.textContent = String(activeCount);
+    els.filtersCount.hidden = activeCount === 0;
   }
 
   /* =========================================================
@@ -979,6 +1017,7 @@
     syncFilterControls();
     renderPicker({ candidates });
     renderList({ animate: animateList });
+    updateQuickPick();
   }
 
   /* =========================================================
@@ -1035,6 +1074,84 @@
      Tirage au sort
      ========================================================= */
 
+  function isPickBtnMostlyVisible() {
+    if (els.pickBottom.hidden) return false;
+    const rect = els.pickBtn.getBoundingClientRect();
+    if (!rect.height) return false;
+    const viewport = window.innerHeight || document.documentElement.clientHeight;
+    const visible = Math.min(rect.bottom, viewport) - Math.max(rect.top, 0);
+    return visible / rect.height >= 0.5;
+  }
+
+  function updateQuickPick() {
+    const show =
+      !els.pickBottom.hidden &&
+      !(mobileQuery.matches && mobileFiltersOpen) &&
+      getCandidates().length > 0 &&
+      !isPickBtnMostlyVisible();
+    const wasVisible = els.quickPick.classList.contains("is-visible");
+
+    if (!show && wasVisible && document.activeElement === els.quickPick) {
+      els.pickBtn.focus({ preventScroll: true });
+    }
+
+    els.quickPick.classList.toggle("is-visible", show);
+  }
+
+  function scheduleQuickPickUpdate() {
+    if (quickPickFrame !== null) return;
+    quickPickFrame = window.requestAnimationFrame(() => {
+      quickPickFrame = null;
+      updateQuickPick();
+    });
+  }
+
+  function bringPickerIntoView() {
+    const cardRect = els.pickCard.getBoundingClientRect();
+    const viewport = window.innerHeight || document.documentElement.clientHeight;
+    const margin = 14;
+
+    if (cardRect.top >= margin && cardRect.bottom <= viewport - margin) return;
+
+    let top;
+    if (cardRect.height <= viewport - margin * 2) {
+      top = cardRect.top + window.scrollY - margin;
+    } else {
+      const btnRect = els.pickBtn.getBoundingClientRect();
+      top = btnRect.bottom + window.scrollY - viewport + 18;
+    }
+
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: reduceMotionQuery.matches ? "auto" : "smooth",
+    });
+  }
+
+  function setDrawingUi(active) {
+    state.isDrawing = active;
+
+    els.pickCard.classList.toggle("is-drawing", active);
+    els.pickCard.setAttribute("aria-busy", String(active));
+
+    [els.pickBtn, els.quickPick].forEach((button) => {
+      button.classList.toggle("is-spinning", active);
+      if (active) button.setAttribute("aria-disabled", "true");
+      else button.removeAttribute("aria-disabled");
+    });
+
+    els.pickBtnLabel.textContent = active ? "On cherche…" : "Choisir pour moi";
+    els.quickPickLabel.textContent = active ? "On cherche…" : "Choisir pour moi";
+  }
+
+  function drawFromQuickPick() {
+    if (state.isDrawing) return;
+    if (!getCandidates().length) return;
+
+    bringPickerIntoView();
+    els.pickBtn.focus({ preventScroll: true });
+    drawForMe();
+  }
+
   function randomIndex(length) {
     if (window.crypto && typeof window.crypto.getRandomValues === "function") {
       const buffer = new Uint32Array(1);
@@ -1061,12 +1178,7 @@
     window.clearTimeout(drawTimer);
     drawTimer = null;
     drawToken += 1;
-    state.isDrawing = false;
-    els.pickCard.classList.remove("is-drawing");
-    els.pickCard.setAttribute("aria-busy", "false");
-    els.pickBtn.removeAttribute("aria-disabled");
-    els.pickBtn.classList.remove("is-spinning");
-    els.pickBtnLabel.textContent = "Choisir pour moi";
+    setDrawingUi(false);
   }
 
   function cancelDrawAndRefresh() {
@@ -1081,14 +1193,8 @@
 
     window.clearTimeout(drawTimer);
     drawTimer = null;
-    state.isDrawing = false;
+    setDrawingUi(false);
     state.selectedId = winner.id;
-
-    els.pickCard.classList.remove("is-drawing");
-    els.pickCard.setAttribute("aria-busy", "false");
-    els.pickBtn.removeAttribute("aria-disabled");
-    els.pickBtn.classList.remove("is-spinning");
-    els.pickBtnLabel.textContent = "Choisir pour moi";
 
     renderPicker({ landed: true, candidates });
     renderList();
@@ -1112,16 +1218,11 @@
       return;
     }
 
-    state.isDrawing = true;
     drawToken += 1;
     const token = drawToken;
 
-    els.pickCard.classList.add("is-drawing");
+    setDrawingUi(true);
     els.pickCard.classList.remove("is-landed");
-    els.pickCard.setAttribute("aria-busy", "true");
-    els.pickBtn.setAttribute("aria-disabled", "true");
-    els.pickBtn.classList.add("is-spinning");
-    els.pickBtnLabel.textContent = "On cherche…";
     els.pickHint.textContent = "On mélange les idées…";
 
     const totalSteps = 11;
@@ -1224,18 +1325,37 @@
     renderAll({ animateList: true });
   }
 
+  function focusFirstResult() {
+    window.requestAnimationFrame(() => {
+      const target =
+        els.activityList.querySelector(".activity-card__main") || els.emptyListAdd;
+      if (target) target.focus();
+    });
+  }
+
   function showAllFilters() {
     cancelDraw();
     resetFiltersToAll();
     persistView();
     ensureSelection();
     renderAll({ animateList: true });
+    closeMobileFilters();
+    focusFirstResult();
+  }
 
-    window.requestAnimationFrame(() => {
-      const target =
-        els.activityList.querySelector(".activity-card__main") || els.emptyListAdd;
-      if (target) target.focus();
-    });
+  function restoreInitialView() {
+    cancelDraw();
+    applyDefaultFilters();
+    persistView();
+    ensureSelection();
+    renderAll({ animateList: true });
+    closeMobileFilters();
+    focusFirstResult();
+  }
+
+  function handleShowAllClick() {
+    if (hasActiveFilters()) showAllFilters();
+    else restoreInitialView();
   }
 
   /* =========================================================
@@ -1246,6 +1366,8 @@
     window.clearTimeout(toastTimer);
     toastTimer = null;
     els.toast.classList.remove("is-visible");
+    document.body.classList.remove("has-toast");
+    document.body.style.removeProperty("--toast-lift");
   }
 
   function showToast(message, { actionLabel = null, onAction = null, duration = 4800 } = {}) {
@@ -1274,6 +1396,10 @@
 
     els.toast.classList.toggle("is-plain", !actionLabel);
     els.toast.classList.add("is-visible");
+    document.body.classList.add("has-toast");
+    // Le bouton flottant se cale juste au-dessus de la notification, quelle que soit sa hauteur.
+    const toastLift = Math.ceil(els.toast.getBoundingClientRect().height) + 14;
+    document.body.style.setProperty("--toast-lift", `${toastLift}px`);
     toastTimer = window.setTimeout(hideToast, duration);
   }
 
@@ -1682,6 +1808,9 @@
     els.emptyListAdd.addEventListener("click", () => openActivityDialog());
 
     els.pickBtn.addEventListener("click", drawForMe);
+    els.quickPick.addEventListener("click", drawFromQuickPick);
+    window.addEventListener("scroll", scheduleQuickPickUpdate, { passive: true });
+    window.addEventListener("resize", scheduleQuickPickUpdate);
 
     momentButtons.forEach((button) => {
       button.addEventListener("click", () => setFilter("moment", button.dataset.moment));
@@ -1705,9 +1834,20 @@
       renderAll({ animateList: true });
     });
 
-    els.showAllBtn.addEventListener("click", showAllFilters);
+    els.showAllBtn.addEventListener("click", handleShowAllClick);
+    els.mobileShowAll.addEventListener("click", handleShowAllClick);
     els.emptyShowAll.addEventListener("click", showAllFilters);
     els.emptyListShowAll.addEventListener("click", showAllFilters);
+
+    els.filtersToggle.addEventListener("click", () => {
+      mobileFiltersOpen = !mobileFiltersOpen;
+      syncFiltersPanel();
+    });
+    if (typeof mobileQuery.addEventListener === "function") {
+      mobileQuery.addEventListener("change", syncFiltersPanel);
+    } else if (typeof mobileQuery.addListener === "function") {
+      mobileQuery.addListener(syncFiltersPanel);
+    }
 
     els.activityList.addEventListener("click", (event) => {
       const button = event.target.closest("button[data-action]");
@@ -1788,6 +1928,7 @@
     }
 
     bindEvents();
+    syncFiltersPanel();
     ensureSelection();
     renderAll({ animateList: true });
   }

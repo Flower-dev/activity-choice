@@ -18,7 +18,7 @@ Aucune dépendance ni étape de build.
 
 ## Fonctionnalités
 
-- **La pioche** : un ticket met en avant une activité. Le bouton « Choisir pour moi » tire une idée au hasard parmi les activités qui correspondent aux filtres.
+- **La pioche** : un ticket met en avant une activité. Le bouton « Choisir pour moi » tire une idée au hasard parmi les activités qui correspondent aux filtres. Quand ce bouton n'est pas visible (avant d'avoir fait défiler la page ou plus bas dans la liste), un bouton flottant « Choisir pour moi » reste à portée de main : il lance le tirage et ramène automatiquement le ticket à l'écran.
 - **Filtrer par moment** : `Tout`, `Maintenant` (à faire sur un coup de tête) ou `À prévoir` (à réserver, organiser ou planifier).
 - **Filtrer par saison** : Toutes, Printemps, Été, Automne, Hiver. Les activités « Toute l'année » restent disponibles dans chaque saison.
 - **Filtrer par type** : Bouger, Se poser, Créer, Sortir, Partager, Cuisiner.
@@ -27,9 +27,10 @@ Aucune dépendance ni étape de build.
 - **Trier** : ajout récent, durée croissante/décroissante, saison, type, avec qui, « À faire maintenant d'abord » ou « À prévoir d'abord ».
 - **Ajouter, modifier, supprimer** : formulaire avec validation (titre, description facultative, type, durée en minutes avec raccourcis, saisons multiples, compagnie, moment). La suppression est annulable depuis la notification.
 - **Carnet local** : les activités sont conservées dans le navigateur sous la clé `le-petit-creneau.activities.v1`. Les filtres et le tri en cours sont mémorisés séparément (`le-petit-creneau.view.v1`) pour retrouver sa vue au rechargement. Le lien « Revenir au carnet de départ » restaure les 22 idées d'origine après confirmation.
+- **Sur mobile** : la pioche et son bouton « Choisir pour moi » tiennent dans le premier écran, les filtres se replient derrière un bouton « Filtres » (avec le nombre de filtres actifs), et les actions des cartes sont agrandies pour le pouce. En paysage, l'en-tête et la pioche se compactent pour rester utilisables.
 - **Confort** : interface responsive, navigation clavier, focus visible, annonces aux lecteurs d'écran et respect de `prefers-reduced-motion`.
 
-Au premier lancement, la vue affiche les activités « À faire maintenant » de la saison en cours. Le bouton « Tout afficher » retire les filtres.
+Au premier lancement, la vue affiche les activités « À faire maintenant » de la saison en cours. Le bouton « Tout afficher » retire les filtres ; une fois tous les filtres retirés, il devient « Revenir aux filtres de départ » et permet de retrouver cette vue de départ (maintenant + saison en cours).
 
 ## Structure
 

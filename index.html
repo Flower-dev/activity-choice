@@ -85,6 +85,15 @@
       <rect x="4" y="10" width="16" height="11" rx="2.5"/>
       <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
     </symbol>
+    <symbol id="icon-sliders" viewBox="0 0 24 24">
+      <path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h3M11 17h9"/>
+      <circle cx="15" cy="7" r="2"/>
+      <circle cx="9" cy="12" r="2"/>
+      <circle cx="9" cy="17" r="2"/>
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6"/>
+    </symbol>
   </svg>
 
   <header class="site-header">
@@ -176,7 +185,17 @@
       </div>
 
       <div class="carnet-col" id="carnet" tabindex="-1">
-        <div class="filters" role="group" aria-label="Filtrer et trier les activités">
+        <div class="mobile-filters">
+          <button type="button" class="mobile-filters__toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel">
+            <svg class="icon" aria-hidden="true"><use href="#icon-sliders"></use></svg>
+            <span>Filtres</span>
+            <span class="mobile-filters__count" id="filters-count" hidden></span>
+            <svg class="icon mobile-filters__chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+          </button>
+          <button type="button" class="text-btn mobile-filters__all" id="mobile-show-all-btn">Tout afficher</button>
+        </div>
+
+        <div class="filters" id="filters-panel" role="group" aria-label="Filtrer et trier les activités">
           <div class="filters__row filters__row--top">
             <div class="control-group">
               <span class="control-label" id="moment-label">Quand ?</span>
@@ -433,6 +452,11 @@
       </div>
     </div>
   </dialog>
+
+  <button class="quick-pick" id="quick-pick-btn" type="button" aria-label="Choisir pour moi : tirage au sort parmi les idées affichées">
+    <span class="btn__spin" aria-hidden="true"><svg class="icon"><use href="#icon-shuffle"></use></svg></span>
+    <span id="quick-pick-label">Choisir pour moi</span>
+  </button>
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
